@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Apply for Job</title>
+     <style>
+/* GENERAL PAGE STYLE */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f6f8;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+}
+
+/* FORM HEADER */
+h2 {
+    background-color: #1e88e5;
+    color: white;
+    padding: 15px;
+    margin-top: 0;
+}
+
+/* FORM CONTAINER */
+form {
+    background: white;
+    max-width: 420px;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    text-align: left;
+}
+
+/* LABELS */
+label {
+    font-weight: bold;
+    color: #333;
+}
+
+/* INPUTS */
+input[type="text"],
+input[type="email"],
+input[type="file"] {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+/* SUBMIT BUTTON */
+button[type="submit"] {
+    width: 100%;
+    background-color: #1e88e5;
+    color: white;
+    padding: 10px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 4px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button[type="submit"]:hover {
+    background-color: #1565c0;
+}
+
+/* BACK BUTTON */
+button {
+    background-color: #555;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #333;
+}
+
+/* MESSAGE */
+.message {
+    margin-top: 10px;
+    font-size: 14px;
+    color: green;
+}
+</style>
+
+</head>
+<body>
+
+<h2>Job Application Form</h2>
+
+<form>
+    <label>Full Name:</label><br>
+    <input type="text" required><br><br>
+
+    <label>Email:</label><br>
+    <input type="email" required><br><br>
+
+    <label>Upload CV:</label><br>
+    <input type="file"><br><br>
+
+    <button type="submit">Submit Application</button>
+</form>
+
+<br>
+<button onclick="goBack()">⬅ Back</button>
+
+<script>
+// Back navigation
+function goBack() {
+    window.history.back();
+}
+
+// Form submission handling
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.querySelector("form");
+
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const name = form.querySelector('input[type="text"]').value.trim();
+        const email = form.querySelector('input[type="email"]').value.trim();
+        const file = form.querySelector('input[type="file"]').files[0];
+
+        if (!name || !email) {
+            alert("Please fill in all required fields.");
+            return;
+        }
+
+        if (!file) {
+            alert("Please upload your CV or application document.");
+            return;
+        }
+
+        const allowedTypes = ["application/pdf", "application/msword",
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document"];
+
+        if (!allowedTypes.includes(file.type)) {
+            alert("Only PDF or Word documents are allowed.");
+            return;
+        }
+
+        alert("Application submitted successfully!");
+
+        form.reset();
+    });
+});
+</script>
+
+</body>
+</html>

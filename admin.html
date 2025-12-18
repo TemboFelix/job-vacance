@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+   <style>
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f6f8;
+    padding: 20px;
+    text-align: center;
+}
+
+h2 {
+    background-color: #2e7d32;
+    color: white;
+    padding: 15px;
+}
+
+.admin-box {
+    background: white;
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    text-align: left;
+}
+
+label {
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+textarea {
+    height: 80px;
+    resize: none;
+}
+
+button {
+    margin-top: 15px;
+    background-color: #2e7d32;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1b5e20;
+}
+
+#jobList {
+    list-style: none;
+    padding: 0;
+}
+
+#jobList li {
+    background: #f1f1f1;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 4px;
+    position: relative;
+}
+
+.delete-btn {
+    background: red;
+    color: white;
+    border: none;
+    padding: 5px 8px;
+    border-radius: 3px;
+    cursor: pointer;
+    position: absolute;
+    right: 10px;
+    top: 10px;
+}
+
+.delete-btn:hover {
+    background: darkred;
+}
+</style>
+
+</head>
+<body>
+
+<h2>Admin Dashboard</h2>
+<p>Advertise jobs and manage applications.</p>
+
+<!-- ADD JOB FORM -->
+<div class="admin-box">
+    <h3>Add New Job</h3>
+
+    <form id="jobForm">
+        <label>Job Title</label>
+        <input type="text" id="title" required>
+
+        <label>Location</label>
+        <input type="text" id="location" required>
+
+        <label>Description</label>
+        <textarea id="description" required></textarea>
+
+        <button type="submit">Post Job</button>
+    </form>
+</div>
+
+<!-- JOB LIST -->
+<div class="admin-box">
+    <h3>Posted Jobs</h3>
+    <ul id="jobList"></ul>
+</div>
+
+<br>
+<button onclick="goBack()">⬅ Back</button>
+
+<script>
+// Back navigation
+function goBack() {
+    window.history.back();
+}
+
+// Load jobs from storage
+document.addEventListener("DOMContentLoaded", function () {
+    displayJobs();
+});
+
+// Add job
+document.getElementById("jobForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const title = document.getElementById("title").value.trim();
+    const location = document.getElementById("location").value.trim();
+    const description = document.getElementById("description").value.trim();
+
+    if (!title || !location || !description) {
+        alert("Please fill in all fields.");
+        return;
+    }
+
+    const jobs = JSON.parse(localStorage.getItem("jobs")) || [];
+    jobs.push({ title, location, description });
+
+    localStorage.setItem("jobs", JSON.stringify(jobs));
+
+    this.reset();
+    displayJobs();
+});
+
+// Display jobs
+function displayJobs() {
+    const jobList = document.getElementById("jobList");
+    jobList.innerHTML = "";
+
+    const jobs = JSON.parse(localStorage.getItem("jobs")) || [];
+
+    jobs.forEach((job, index) => {
+        const li = document.createElement("li");
+        li.innerHTML = `
+            <strong>${job.title}</strong><br>
+            ${job.location}<br>
+            <small>${job.description}</small>
+            <button class="delete-btn" onclick="deleteJob(${index})">Delete</button>
+        `;
+        jobList.appendChild(li);
+    });
+}
+
+// Delete job
+function deleteJob(index) {
+    const jobs = JSON.parse(localStorage.getItem("jobs"));
+    jobs.splice(index, 1);
+    localStorage.setItem("jobs", JSON.stringify(jobs));
+    displayJobs();
+}
+</script>
+
+</body>
+</html>

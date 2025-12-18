@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Portal - Home</title>
+    <style>
+/* GENERAL STYLES */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f8f8;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* ROUNDED BACKGROUND ICON / CIRCLE */
+.background-circle {
+    position: absolute;
+    top: -100px;
+     right: -100px;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle at center, #1e88e5, #1565c0);
+    border-radius: 50%;
+    opacity: 0.2;
+    z-index: 0;
+}
+
+/* PAGE CONTAINER */
+h1 {
+    background-color: #1e88e5;
+    color: white;
+    padding: 20px;
+    margin: 40px 20px 20px 20px;
+    border-radius: 15px;
+    position: relative;
+    z-index: 1;
+}
+
+/* DESCRIPTION */
+p {
+    font-size: 18px;
+    margin: 20px;
+    color: #333;
+    position: relative;
+    z-index: 1;
+}
+
+/* LINKS AS BUTTONS */
+a {
+    display: inline-block;
+    margin: 10px;
+    padding: 12px 25px;
+    background-color: #1e88e5;
+    color: white;
+    text-decoration: none;
+    border-radius: 50px; /* rounded button */
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.2s;
+    position: relative;
+    z-index: 1;
+}
+
+a:hover {
+    background-color: #1565c0;
+    transform: translateY(-3px);
+}
+
+/* FOOTER */
+body::after {
+    content: "© 2025 Job Vacancy Portal";
+    display: block;
+    margin-top: 50px;
+    color: #777;
+    font-size: 14px;
+    position: relative;
+    z-index: 1;
+}
+    </style>
+</head>
+<body>
+
+<!-- Rounded Background Icon -->
+<div class="background-circle"></div>
+
+<h1>Welcome to Job Vacancy Portal</h1>
+<p>Find and apply for available jobs easily.</p>
+
+<a href="jobs.html">View Jobs</a>
+<br><br>
+<a href="admin.html">Admin Panel</a>
+
+<script>
+// Display welcome message when page loads
+window.onload = function () {
+    console.log("Welcome to the Job Vacancy Portal");
+};
+
+// Back button function (used across pages)
+function goBack() {
+    window.history.back();
+}
+</script>
+</body>
+</html>

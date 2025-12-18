@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Details</title>
+   <style>
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f6f8;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+}
+
+h2 {
+    background-color: #1e88e5;
+    color: white;
+    padding: 15px;
+    margin-top: 0;
+}
+
+/* DETAILS BOX */
+.details-box {
+    background: white;
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 8px;
+    text-align: left;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.details-box p {
+    color: #444;
+    line-height: 1.6;
+}
+
+.details-box ul {
+    padding-left: 20px;
+}
+
+.details-box li {
+    margin: 6px 0;
+}
+
+/* APPLY BUTTON */
+.apply-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 18px;
+    background-color: #2e7d32;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+.apply-btn:hover {
+    background-color: #1b5e20;
+}
+
+/* BACK BUTTON */
+button {
+    background-color: #555;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #333;
+    }
+  
+/* REQUIREMENTS SECTION */
+#jobRequirements {
+    margin-top: 15px;
+    padding-left: 0;
+}
+
+/* EACH REQUIREMENT ITEM */
+#jobRequirements li {
+    list-style: none;
+    background-color: #f1f8ff;
+    border-left: 5px solid #1e88e5;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    border-radius: 4px;
+    color: #333;
+    font-size: 14.5px;
+    line-height: 1.5;
+    position: relative;
+}
+
+/* CHECK ICON */
+#jobRequirements li::before {
+    content: "✔";
+    color: #1e88e5;
+    font-weight: bold;
+    margin-right: 8px;
+    position: absolute;
+    left: -22px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    #jobRequirements li {
+        font-size: 14px;
+    }
+}
+
+</style>
+
+</head>
+<body>
+
+<h2 id="jobTitle">Job Title</h2>
+
+<div class="details-box">
+    <p><strong>Location:</strong> <span id="jobLocation"></span></p>
+
+    <p><strong>Job Description:</strong></p>
+    <p id="jobDescription"></p>
+
+    <p><strong>Requirements:</strong></p>
+    <ul id="jobRequirements"></ul>
+
+    <a id="applyLink" href="apply.html" class="apply-btn">Apply Now</a>
+</div>
+
+<br>
+<button onclick="goBack()">⬅ Back</button>
+
+<script>
+// Back navigation
+function goBack() {
+    window.history.back();
+}
+
+// Load selected job details
+document.addEventListener("DOMContentLoaded", function () {
+    const params = new URLSearchParams(window.location.search);
+    const jobIndex = params.get("job");
+
+    const jobs = JSON.parse(localStorage.getItem("jobs")) || [];
+
+    if (!jobs[jobIndex]) {
+        alert("Job not found.");
+        return;
+    }
+
+    const job = jobs[jobIndex];
+
+    document.getElementById("jobTitle").textContent = job.title;
+    document.getElementById("jobLocation").textContent = job.location;
+    document.getElementById("jobDescription").textContent = job.description;
+
+    // Job requirements (custom per role)
+    const requirements = {
+        "Web Developer": [
+            "Strong knowledge of HTML, CSS, and JavaScript",
+            "Experience with responsive web design",
+            "Basic Git and version control skills",
+            "Ability to work independently and meet deadlines"
+        ],
+        "Data Analyst": [
+            "Proficiency in Excel, SQL, and data visualization tools",
+            "Strong analytical and statistical skills",
+            "Experience preparing reports and dashboards",
+            "Attention to detail"
+        ],
+        "IT Support Officer": [
+            "Knowledge of computer hardware and software",
+            "Troubleshooting and networking skills",
+            "Good communication skills",
+            "Relevant IT certification is an advantage"
+        ]
+    };
+
+    const list = document.getElementById("jobRequirements");
+    list.innerHTML = "";
+
+    (requirements[job.title] || ["Relevant professional skills required"]).forEach(req => {
+        const li = document.createElement("li");
+        li.textContent = req;
+        list.appendChild(li);
+    });
+
+    // Pass job title to application page
+    document.getElementById("applyLink").href = `apply.html?job=${encodeURIComponent(job.title)}`;
+});
+</script>
+
+</body>
+</html>
